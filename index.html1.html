@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081f1a">
+<title>A Christmas surprise for you 🎁</title>
+<meta property="og:title" content="A Christmas surprise for you 🎁">
+<meta property="og:description" content="Open me ✨">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Lora,Georgia,serif;color:#fff8e9;text-align:center;overflow-x:hidden;background:radial-gradient(circle at 50% 0,#2f6a52,#10372d 40%,#06160f 80%) fixed}
+.lights{display:flex;justify-content:space-around;border-top:2px solid #0b0f0c}
+.lights i{width:9px;height:14px;border-radius:50%;background:#ffd36b;box-shadow:0 0 14px 5px #ffb83d99;animation:glow 1.6s ease-in-out infinite alternate}
+.lights i:nth-child(odd){animation-delay:.8s}
+@keyframes glow{to{opacity:.35}}
+main{max-width:520px;margin:auto;padding:28px 20px 50px}
+h1,h2{font-family:'Great Vibes',cursive;font-weight:400;color:#f4d58b;line-height:1.2;margin:12px 0;text-shadow:0 0 22px #ffb83d66}
+h1{font-size:3rem}h2{font-size:2.8rem}
+p{line-height:1.8}
+#gift{background:none;border:0;cursor:pointer;color:inherit;font:inherit;margin-top:40px;padding:20px}
+.box{position:relative;width:180px;height:140px;margin:50px auto 24px;background:#a92833;border-radius:6px;box-shadow:0 20px 50px #0009,0 0 70px #f4d58b33}
+.box:before,.lid:before{content:"";position:absolute;left:76px;width:28px;top:0;bottom:0;background:#f4d58b}
+.lid{position:absolute;left:-12px;top:-30px;width:204px;height:38px;background:#c4343f;border-radius:6px;transition:.8s}
+.lid:before{left:88px}
+.lid:after{content:"🎀";position:absolute;left:66px;top:-52px;font-size:56px}
+.opening .lid{transform:translate(80px,-160px) rotate(35deg);opacity:0}
+#surprise{display:none}
+.open #surprise{display:block;animation:rise 1.2s ease-out}
+.open #gift{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.94)}}
+.frame{width:min(300px,85%);margin:22px auto;padding:8px;border:2px solid #f4d58b;border-radius:170px 170px 18px 18px;box-shadow:0 0 60px #ffc45c55}
+.frame img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:160px 160px 12px 12px}
+.snow{position:fixed;top:-30px;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<main>
+  <button id="gift">
+    <div class="box"><div class="lid"></div></div>
+    <h1>Something special is waiting for you</h1>
+    <p>Tap the gift to open it</p>
+  </button>
+  <section id="surprise" aria-live="polite">
+    <h1>Merry Christmas, <span id="name"></span></h1>
+    <div class="frame"><img id="photo" alt="Ruth"></div>
+    <p id="message"></p>
+    <h2 id="from"></h2>
+    <p>🎄 ✨ 🔔 ✨ 🎄</p>
+  </section>
+</main>
+<script>
+/* ===== EDIT ONLY THESE THREE LINES (keep the quote marks) ===== */
+const HER_NAME = "Ruth";
+const YOUR_NAME = "Harrison";
+const MESSAGE = "Wishing you a Christmas filled with joy, laughter and beautiful memories. May the coming year bring you happiness and wonderful surprises. You are truly special. 🎁";
+/* ============================================================= */
+
+const $ = id => document.getElementById(id);
+$("name").textContent = HER_NAME;
+$("message").textContent = MESSAGE;
+$("from").textContent = "With love, " + YOUR_NAME;
+$("photo").src = "https://hkygvqedfynbqogmthcw.supabase.co/storage/v1/object/public/christmas-photos/WhatsApp%20Image%202026-12-25%20at%2012.58.04%20AM.jpeg";
+
+function drop(char, delay) {
+  const s = document.createElement("span");
+  s.className = "snow";
+  s.textContent = char;
+  s.style.left = Math.random() * 96 + "vw";
+  s.style.fontSize = 10 + Math.random() * 14 + "px";
+  s.style.animationDuration = 7 + Math.random() * 10 + "s";
+  s.style.animationDelay = delay + "s";
+  document.body.appendChild(s);
+}
+for (let i = 0; i < 24; i++) drop("❄", -Math.random() * 15);
+
+$("gift").onclick = () => {
+  $("gift").disabled = true;
+  $("gift").classList.add("opening");
+  setTimeout(() => {
+    document.body.classList.add("open");
+    scrollTo(0, 0);
+    for (let i = 0; i < 30; i++) drop(["✨","❤️","⭐"][i % 3], Math.random() * 4);
+  }, 800);
+};
+</script>
+</body>
+</html>
